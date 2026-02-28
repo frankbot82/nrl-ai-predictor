@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NRL Predictor | Pro Analytics</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@300;500;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="background-glass"></div>
+    <main class="dashboard">
+        <header>
+            <h1>NRL <span class="highlight">PREDICTOR</span></h1>
+            <p class="subtitle">Neural Network Match Forecasting</p>
+
+            <div class="view-tabs">
+                <button id="tab-single" class="tab-btn active">Single Match</button>
+                <button id="tab-round" class="tab-btn">Round Simulator</button>
+            </div>
+        </header>
+
+        <section id="single-match-view" class="prediction-container view-section active">
+            <div class="team-selection">
+                <div class="team-card home">
+                    <div class="logo-container">
+                        <img id="home-logo-img" src="/static/assets/logos/placeholder.png" alt="Home Team Logo"
+                            class="team-logo">
+                    </div>
+                    <select id="home-team-select">
+                        <option value="" disabled selected>Select Home Team</option>
+                    </select>
+                    <div class="odds-input-group">
+                        <label for="home-odds">HOME ODDS</label>
+                        <input type="number" id="home-odds" step="0.01" min="1.01" placeholder="2.00" value="2.00">
+                    </div>
+                </div>
+
+                <div class="vs-badge">VS</div>
+
+                <div class="team-card away">
+                    <div class="logo-container">
+                        <img id="away-logo-img" src="/static/assets/logos/placeholder.png" alt="Away Team Logo"
+                            class="team-logo">
+                    </div>
+                    <select id="away-team-select">
+                        <option value="" disabled selected>Select Away Team</option>
+                    </select>
+                    <div class="odds-input-group">
+                        <label for="away-odds">AWAY ODDS</label>
+                        <input type="number" id="away-odds" step="0.01" min="1.01" placeholder="2.00" value="2.00">
+                    </div>
+                </div>
+            </div>
+
+            <div class="venue-selection-group">
+                <label for="venue-select">MATCH VENUE</label>
+                <select id="venue-select">
+                    <option value="" disabled selected>Select Venue</option>
+                </select>
+                <p class="venue-hint">*Venue affects travel fatigue and ground advantage.</p>
+            </div>
+
+            <button id="predict-btn" class="glow-on-hover">GENERATE PREDICTION</button>
+        </section>
+
+        <!-- Round Simulator View -->
+        <section id="round-simulator-view" class="prediction-container view-section hidden">
+            <div class="round-intro">
+                <h2>WEEKLY <span class="highlight">ROUND</span> SIMULATOR</h2>
+                <p>Predict up to 8 matches simultaneously</p>
+            </div>
+
+            <div id="round-games-list" class="games-list">
+                <!-- Dynamic rows injected by JS -->
+            </div>
+
+            <div class="round-controls">
+                <button id="add-game-btn" class="secondary-btn">+ ADD MATCH</button>
+                <button id="predict-round-btn" class="glow-on-hover">SIMULATE ROUND</button>
+            </div>
+
+            <div id="round-results" class="round-results-table hidden">
+                <!-- Results table injected by JS -->
+            </div>
+        </section>
+
+        <section id="results" class="results-panel hidden">
+            <div class="winner-display">
+                <h2 id="predicted-winner">--</h2>
+                <div class="confidence-bar-container">
+                    <div id="confidence-bar" class="confidence-bar"></div>
+                </div>
+                <p id="confidence-text">Confidence: 0%</p>
+            </div>
+
+            <div class="prob-breakdown">
+                <div class="prob-item">
+                    <span>Home Win</span>
+                    <span id="prob-home">0%</span>
+                </div>
+                <div class="prob-item">
+                    <span>Draw</span>
+                    <span id="prob-draw">0%</span>
+                </div>
+                <div class="prob-item">
+                    <span>Away Win</span>
+                    <span id="prob-away">0%</span>
+                </div>
+            </div>
+
+            <div id="insights-panel" class="insights-panel hidden">
+                <h3>MATCHUP <span class="highlight">INSIGHTS</span></h3>
+                <div class="insights-grid">
+                    <div class="insight-card">
+                        <h4>RECENT FORM (EWMA)</h4>
+                        <div class="stat-row">
+                            <span>Home Form:</span>
+                            <span id="insight-home-off">--</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>Opp. Allowed:</span>
+                            <span id="insight-home-def">--</span>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-row">
+                            <span>Away Form:</span>
+                            <span id="insight-away-off">--</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>Opp. Allowed:</span>
+                            <span id="insight-away-def">--</span>
+                        </div>
+                    </div>
+                    <div class="insight-card">
+                        <h4>HISTORICAL RIVALRY</h4>
+                        <div class="stat-row highlight-stat">
+                            <span>Matchup Win Rate:</span>
+                            <span id="insight-h2h">--</span>
+                        </div>
+                        <p class="insight-note">*Weighted average of past encounters</p>
+                    </div>
+
+                    <div class="insight-card highlight">
+                        <h4>PROJECTED TOTAL POINTS</h4>
+                        <div class="stat-row centered">
+                            <span id="insight-total-points" class="neon-blue large-text">--</span>
+                        </div>
+                        <p class="venue-hint" style="margin-top: 5px;">*Over/Under baseline from multi-task AI.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="/static/js/main.js"></script>
+</body>
+
+</html>
